@@ -35,8 +35,8 @@
     .brand { text-decoration: none; font-family: Georgia, serif; font-size: 21px; font-style: italic; font-weight: 700; letter-spacing: -.04em; white-space: nowrap; }
     .brand span { color: #cc7087; font-size: 22px; }
     .navlinks { display: flex; gap: 28px; align-items: center; }
-    .navlinks a { text-decoration: none; font-size: 14px; font-weight: 650; color: #694653; }
-    .navlinks a:hover { color: var(--wine); }
+    .navlinks a, .navlinks button { padding: 0; border: 0; background: transparent; text-decoration: none; font-size: 14px; font-weight: 650; color: #694653; cursor: pointer; }
+    .navlinks a:hover, .navlinks button:hover { color: var(--wine); }
     .hero { position: relative; overflow: hidden; background: radial-gradient(circle at 8% 12%, #fff 0, transparent 24%), radial-gradient(circle at 90% 80%, #f7d4dc 0, transparent 27%), #fff1f2; }
     .hero::before { content: "♡"; position: absolute; right: 7%; top: 8%; font: 92px Georgia, serif; color: #eabcc8; transform: rotate(16deg); }
     .hero-inner { min-height: 680px; display: grid; grid-template-columns: 1.02fr .98fr; align-items: center; gap: 35px; padding-block: 68px 92px; }
@@ -73,9 +73,9 @@
     .letter-sheet::before { content: ""; position: absolute; width: 88px; height: 25px; top: -13px; left: 50%; transform: translateX(-50%) rotate(-3deg); background: #f6d4dbb8; }
     .letter-sheet h2 { margin: 0 0 20px; font-size: 36px; }
     .letter-greeting { margin: -10px 0 22px; color: #a4526c; font: italic 20px Georgia, serif; }
-    .letter-placeholder { color: #86636c; padding: 21px 23px; background: #fff6f5; border-left: 3px solid #e5a4b5; border-radius: 0 8px 8px 0; }
     .letter-copy p { margin: 0 0 17px; color: #654653; font-size: 16px; line-height: 1.9; }
     .letter-copy .letter-quote { margin: 27px 0 23px; padding: 18px 16px; text-align: center; color: #9a4563; background: #fff4f5; border: 1px solid #f0dadd; font: 700 clamp(17px, 2.3vw, 22px)/1.5 Georgia, serif; letter-spacing: .035em; }
+    .letter-placeholder { color: #86636c; padding: 21px 23px; background: #fff6f5; border-left: 3px solid #e5a4b5; border-radius: 0 8px 8px 0; }
     .letter-signature { margin: 23px 0 0; color: #a4526c; font: italic 22px Georgia, serif; }
     section { scroll-margin-top: 20px; }
     .section-intro { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 29px; }
@@ -103,18 +103,13 @@
     .pill:hover { background: #8a3853; transform: translateY(-2px); }
     .videos { background: #f8e5e9; padding: 88px 0 100px; }
     .video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
-    .video-card { padding: 10px 10px 18px; border: 1px solid #f0dadd; border-radius: 15px; background: #fffaf8; box-shadow: 0 10px 27px #92566919; }
-    .video-shell { display: grid; place-items: center; border-radius: 9px; background: #412b35; overflow: hidden; }
+    .video-card { padding: 10px 10px 18px; background: #fffaf8; box-shadow: 0 10px 27px #92566919; }
+    .video-shell { display: grid; place-items: center; background: #412b35; overflow: hidden; }
     .video-shell.landscape, .video-shell.portrait { aspect-ratio: 4 / 5; max-height: 520px; }
     .video-shell video { display: block; width: 100%; height: 100%; max-height: 520px; object-fit: contain; }
-    .video-caption { display: flex; align-items: baseline; justify-content: center; gap: 12px; padding: 15px 10px 0; text-align: center; }
+    .video-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 15px 10px 0; }
     .video-caption h3 { margin: 0; font: italic 24px Georgia, serif; }
-    .video-caption h3::after { content: " ♡"; color: #bd6983; font-style: normal; font-size: .8em; }
-    .video-empty { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px; color: #e8b8c5; background: radial-gradient(circle at 50% 35%, #684653, #35242c); font: 54px Georgia, serif; pointer-events: none; }
-    .video-empty span { color: #f8dce3; font: italic 15px Georgia, serif; }
-    .video-shell { position: relative; }
-    .video-shell video { position: relative; z-index: 1; }
-    .video-shell.has-video .video-empty { display: none; }
+    .video-caption p { margin: 0; color: #8a6570; font-size: 13px; text-align: right; }
     .closing { position: relative; overflow: hidden; text-align: center; padding: 100px 20px 90px; background: #fffaf6; }
     .closing .heart { display: block; color: #bd6983; font-size: 40px; line-height: 1; }
     .closing h2 { margin: 20px auto 14px; max-width: 700px; font-size: clamp(40px, 5vw, 65px); line-height: 1.08; }
@@ -129,12 +124,35 @@
     .dialog-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 3px 0; }
     .dialog-bottom p { margin: 0; font: italic 19px Georgia, serif; }
     .dialog-controls { display: flex; gap: 8px; }
+    .letter-dialog { width: min(680px, calc(100% - 28px)); padding: 20px; overflow: auto; background: #fff9f6; }
+    .letter-dialog .dialog-toolbar { justify-content: flex-end; margin-bottom: 4px; }
+    .letter-dialog .letter-sheet { margin: 12px 0 0; transform: none; }
+    .letter-dialog::backdrop { background: #422333c9; }
+    .story-intro { max-width: 760px; margin-bottom: 45px; }
+    .story-intro h2 { margin: 11px 0 15px; font-size: clamp(40px, 4.4vw, 60px); line-height: 1.08; }
+    .story-intro p { color: var(--muted); max-width: 580px; }
+    .chapter { display: grid; grid-template-columns: minmax(185px, 230px) 1fr; gap: 36px; padding: 48px 0 54px; border-top: 1px solid #efd9dc; }
+    .chapter-header { position: relative; padding: 4px 0 0 19px; border-left: 2px solid #edb8c6; }
+    .chapter-header::before { content: "♡"; position: absolute; top: -11px; left: -11px; background: #fffaf6; color: #bb6680; font-size: 20px; line-height: 1; }
+    .chapter-period { display: block; color: #a15a70; font-size: 14px; line-height: 1.5; letter-spacing: .10em; text-transform: uppercase; font-weight: 800; }
+    .chapter-header h3 { margin: 12px 0 12px; font: italic 30px/1.1 Georgia, serif; letter-spacing: -.035em; color: #87465d; }
+    .chapter-header p { margin: 0; color: #795a63; font-size: 15px; line-height: 1.65; }
+    .chapter-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; gap: 18px; }
+    .chapter-grid .memory-card { min-width: 0; height: 100%; }
+    .chapter-grid .memory-card img { height: auto; aspect-ratio: 4 / 4.5; }
+    .moment-date { display: block; margin: 10px 3px 0; color: #8b5667; font-size: 14px; line-height: 1.3; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; }
+    .chapter-grid .memory-card .caption { min-height: 0; padding-top: 5px; line-height: 1.3; }
+    .chapter-grid .video-card { min-width: 0; height: 100%; padding: 8px 8px 13px; background: #fff; }
+    .chapter-grid .video-shell { aspect-ratio: 4 / 4.5; max-height: none; }
+    .chapter-grid .video-shell video { max-height: none; }
+    .moment-video-caption { padding: 5px 3px 0; color: #805364; font: italic 15px/1.3 Georgia, serif; }
+    .moment-video-hint { display: block; margin: 5px 3px 0; color: #976c79; font-size: 12px; }
     @media (max-width: 760px) {
       .wrap { width: min(100% - 36px, var(--max)); }
       .nav { min-height: 64px; }
       .brand { font-size: 19px; }
       .navlinks { gap: 15px; }
-      .navlinks a { font-size: 13px; }
+      .navlinks a, .navlinks button { font-size: 13px; }
       .hero-inner { min-height: 0; grid-template-columns: 1fr; gap: 38px; padding-block: 58px 65px; }
       .hero::before { right: 4%; top: 3%; font-size: 65px; }
       h1 { font-size: clamp(48px, 12vw, 66px); }
@@ -156,13 +174,19 @@
       .video-grid { grid-template-columns: 1fr; gap: 20px; }
       .video-shell.portrait { aspect-ratio: 4 / 4.5; }
       .letter-sheet { padding: 34px 25px; }
+      .letter-dialog { padding: 13px; }
+      .chapter { grid-template-columns: 1fr; gap: 23px; padding: 38px 0 43px; }
+      .chapter-header { padding-left: 17px; }
+      .chapter-header h3 { font-size: 28px; }
+      .chapter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .chapter-grid .memory-card, .chapter-grid .video-card { padding: 6px 6px 11px; }
       .letter-area { padding-top: 44px; }
       .closing { padding-block: 78px; }
     }
     @media (max-width: 370px) {
       .wrap { width: calc(100% - 28px); }
       .navlinks { gap: 9px; }
-      .navlinks a { font-size: 12px; }
+      .navlinks a, .navlinks button { font-size: 12px; }
       h1 { font-size: 46px; }
       .hero-art { height: 315px; }
       .polaroid-main { height: 275px; }
@@ -176,7 +200,7 @@
   <header class="topbar">
     <nav class="nav wrap" aria-label="Main navigation">
       <a class="brand" href="#top">ours, always <span>♡</span></a>
-      <div class="navlinks"><a href="#letter">The letter</a><a href="#memories">Memories</a><a href="#videos">Videos</a></div>
+      <div class="navlinks"><button id="nav-open-letter" type="button" aria-haspopup="dialog" aria-controls="letter-dialog">The letter</button><a href="#memories">Our story</a></div>
     </nav>
   </header>
   <main id="top">
@@ -185,9 +209,9 @@
         <div class="hero-copy">
           <div class="eyebrow">A little New Year gift · 2027</div>
           <h1>A new year,<br><em>my favourite us.</em></h1>
-          <p class="hero-lede">More than a year of little moments, silly smiles and memories I never want to forget. Here's a little place for our story. ♡</p>
+          <p class="hero-lede">More than a year of little moments, silly smiles and memories I never want to forget. Here's our story, from the very beginning. ♡</p>
           <div class="mini-note"><span aria-hidden="true">✧</span> I have a little letter for you</div>
-          <button class="envelope-button" id="open-letter" type="button" aria-expanded="false" aria-controls="letter-sheet" aria-label="Open your letter">
+          <button class="envelope-button" id="open-letter" type="button" aria-haspopup="dialog" aria-controls="letter-dialog" aria-label="Open your letter">
             <span class="envelope-paper" aria-hidden="true"></span><span class="envelope-back" aria-hidden="true"></span><span class="envelope-front" aria-hidden="true"></span><span class="seal" aria-hidden="true">♥</span>
           </button>
           <div class="tap-label">Tap the envelope to open <span aria-hidden="true">♡</span></div>
@@ -200,68 +224,29 @@
         </div>
       </div>
     </section>
-    <section class="letter-area" id="letter" aria-label="Your letter" hidden>
-      <div class="wrap">
-        <article class="letter-sheet" id="letter-sheet" hidden>
-          <div class="eyebrow">A note from me, to you</div>
-          <h2>Dear Ammu,</h2>
-          <p class="letter-greeting">Happy New Year, my love. ♡</p>
-          <div class="letter-copy">
-            <p>This has been a year of us, when we have fallen into each other hopelessly and been there for each other. You have shown this boy that he can also be loved, and you have given my life a beautiful meaning. Those few days and moments when we were there for each other outweigh everything else this year had for me, ma. We were there for each other through switching jobs.</p>
-            <p>You are the Eva to this Wall-E, Meghna to this Suriya, and you will be my <em>“Okay Kanmani”</em>, di. 🥹 You have made me calm when my mind oscillates and brought me back to my senses, di ma. You are a strong lady, ma. Switching jobs while dealing with the fracture — those are the things you have borne at the same time. 🤌</p>
-            <p>Laugh more and be happy. Draw more and try to stay in the moment, ma. I know sometimes I haven't been the ideal boyfriend when you are down. I'm sorry for that, ma, and I will try to make myself better in those situations. But still, we found ways to keep us ticking, and it's been roughly 600 days of us. Here's to more of us, Ammu. 🍻</p>
-            <p class="letter-quote">“AS LONG AS I'M ALIVE, YOU WILL BE LOVED.”</p>
-          </div>
-          <p class="letter-signature">Always Yours ♡</p>
-        </article>
-      </div>
-    </section>
     <section class="memories" id="memories">
       <div class="wrap">
-        <div class="section-intro">
-          <div><div class="eyebrow">A little scrapbook</div><h2>All these moments,<br><em>all this love.</em></h2></div>
-          <p>Some days are big, some are wonderfully ordinary. I love that they're ours.</p>
-        </div>
-        <div class="highlight-strip" aria-label="A few favourite memories">
-          <figure class="highlight"><img src="assets/photo-24.webp" alt="The two of you smiling together" loading="lazy"><figcaption>the happiest us ♡</figcaption></figure>
-          <figure class="highlight"><img src="assets/photo-10.webp" alt="A mirror photo together" loading="lazy"><figcaption>you and me</figcaption></figure>
-          <figure class="highlight"><img src="assets/photo-33.webp" alt="A close selfie together" loading="lazy"><figcaption>my favourite view</figcaption></figure>
-        </div>
-        <div class="gallery-heading"><h3>Our little collection</h3><p>Tap any photo to see it</p></div>
-        <div class="memory-grid" id="memory-grid" aria-label="Photo scrapbook"></div>
-        <div class="gallery-action"><button class="pill" id="show-all" type="button" aria-expanded="false">See all 35 memories <span aria-hidden="true">♡</span></button></div>
+        <div class="story-intro"><div class="eyebrow">Our little scrapbook</div><h2>Our story, <em>from the start.</em></h2><p>From the early calls and the wait to meet, to all the days that became ours. Tap a photo to see it, or press play on a video.</p></div>
+        <div id="story-chapters" aria-label="Our memories in date order"></div>
       </div>
     </section>
-
-    <section class="videos" id="videos">
-      <div class="wrap">
-        <div class="section-intro">
-          <div><div class="eyebrow">Press play, smile a little</div><h2>Moments that <em>move.</em></h2></div>
-          <p>Four little spaces for the moments we want to replay.</p>
-        </div>
-        <div class="video-grid">
-          <article class="video-card">
-            <div class="video-shell portrait has-video"><video controls playsinline preload="metadata" aria-label="One more for us video"><source src="videos/WhatsApp%20Video%202026-12-31%20at%2011.13.10%20PM%20%281%29.mp4" type="video/mp4"></video><div class="video-empty">♡<span>One more for us</span></div></div>
-            <div class="video-caption"><h3>One more for us</h3></div>
-          </article>
-          <article class="video-card">
-            <div class="video-shell landscape has-video"><video controls playsinline preload="metadata" aria-label="Our little moments video"><source src="videos/WhatsApp%20Video%202026-12-31%20at%2011.13.10%20PM.mp4" type="video/mp4"></video><div class="video-empty">♡<span>A little moment to keep</span></div></div>
-            <div class="video-caption"><h3>Our little moments</h3></div>
-          </article>
-          <article class="video-card">
-            <div class="video-shell portrait has-video"><video controls playsinline preload="metadata" aria-label="Just us, again video"><source src="videos/WhatsApp%20Video%202026-12-31%20at%2011.13.38%20PM.mp4" type="video/mp4"></video><div class="video-empty">♡<span>Another memory, just ours</span></div></div>
-            <div class="video-caption"><h3>Just us, again</h3></div>
-          </article>
-          <article class="video-card">
-            <div class="video-shell landscape has-video"><video controls playsinline preload="metadata" aria-label="Here's to more video"><source src="videos/WhatsApp%20Video%202026-12-31%20at%2011.13.39%20PM.mp4" type="video/mp4"></video><div class="video-empty">♡<span>Save this one forever</span></div></div>
-            <div class="video-caption"><h3>Here's to more</h3></div>
-          </article>
-        </div>
-      </div>
-    </section>
-
     <section class="closing"><span class="heart" aria-hidden="true">♡</span><h2>Here's to <em>more us.</em></h2><p>Happy New Year, my love. To all the memories we've made and the ones still waiting for us.</p><p class="footer-note">Made with a whole lot of love ♥</p></section>
   </main>
+  <dialog class="letter-dialog" id="letter-dialog" aria-labelledby="letter-title">
+    <div class="dialog-toolbar"><button class="icon-button" id="letter-close" type="button" aria-label="Close letter">×</button></div>
+    <article class="letter-sheet" id="letter-sheet">
+      <div class="eyebrow">A note from me, to you</div>
+      <h2 id="letter-title">Dear Ammu,</h2>
+      <p class="letter-greeting">Happy New Year, my love. ♡</p>
+      <div class="letter-copy">
+        <p>This has been a year of us, when we have fallen into each other hopelessly and been there for each other. You have shown this boy that he can also be loved, and you have given my life a beautiful meaning. Those few days and moments when we were there for each other outweigh everything else this year had for me, ma. We were there for each other through switching jobs.</p>
+        <p>You are the Eva to this Wall-E, Meghna to this Suriya, and you will be my <em>“Okay Kanmani”</em>, di. 🥹 You have made me calm when my mind oscillates and brought me back to my senses, di ma. You are a strong lady, ma. Switching jobs while dealing with the fracture — those are the things you have borne at the same time. 🤌</p>
+        <p>Laugh more and be happy. Draw more and try to stay in the moment, ma. I know sometimes I haven't been the ideal boyfriend when you are down. I'm sorry for that, ma, and I will try to make myself better in those situations. But still, we found ways to keep us ticking, and it's been roughly 600 days of us. Here's to more of us, Ammu. 🍻</p>
+        <p class="letter-quote">“AS LONG AS I'M ALIVE, YOU WILL BE LOVED.”</p>
+      </div>
+      <p class="letter-signature">Always Yours ♡</p>
+    </article>
+  </dialog>
   <dialog id="photo-dialog" aria-label="View photo">
     <div class="dialog-toolbar"><p id="dialog-counter"></p><button class="icon-button" id="dialog-close" type="button" aria-label="Close photo">×</button></div>
     <img class="dialog-image" id="dialog-image" alt="">
@@ -269,51 +254,116 @@
   </dialog>
   <script>
     const captions = [
-      "that evening sky", "a city night", "a little treat", "game night", "finding our way", "a birthday letter", "hello, you", "a moment of strength", "sending love", "mirror moments", "our kind of movie date", "just us two", "hand in hand", "your silly side", "a little mirror moment", "ready to go", "our funny faces", "a familiar face", "us on the move", "late-night hello", "together on screen", "a gentle moment", "that smile", "sunny smiles", "a little adventure", "side by side", "a familiar hello", "close to you", "through everything", "our silly selves", "a quiet moment", "one of my favourites", "us, just us", "cheers to us", "good night"
+      "our sunrise", "a city night", "a little treat", "game night", "Waiting to meet you", "a birthday letter", "hello, you", "a moment of strength", "sending love", "mirror moments", "our kind of movie date", "just us two", "hand in hand", "your silly side", "a little mirror moment", "ready to go", "our funny faces", "a familiar face", "us on the move", "late-night hello", "together on screen", "a gentle moment", "that smile", "sunny smiles", "a little adventure", "side by side", "a familiar hello", "close to you", "through everything", "our silly selves", "a quiet moment", "one of my favourites", "us, just us", "cheers to us", "good night"
     ];
     const alts = [
-      "A red sun over the sea", "An illuminated monument at night", "Two cups of a green drink", "A bowling game score", "A shared location on a map", "A birthday letter with two photos", "A video call together", "An ankle X-ray", "A video call with heart filters", "A couple taking a mirror selfie", "A couple wearing yellow 3D glasses", "A couple posing by a wall", "Hands held in front of a laptop", "A playful face filter", "A mirror photo on a staircase", "A couple in helmets in a lift", "A playful selfie together", "A video call together", "A second helmet selfie in a lift", "A video call together", "A photo together on a laptop screen", "A portrait in a pink scarf", "A smiling portrait at a table", "A smiling selfie outdoors", "A selfie in front of a mural", "A mirror selfie together", "A video call together", "A couple leaning together in a car", "A couple together during recovery", "Two animated characters making a heart", "A quiet moment resting together", "A couple looking at each other outside", "A close selfie together", "Two drinks held together", "A video call with someone asleep"
+      "A red sun rising over the sea", "An illuminated monument at night", "Two cups of a green drink", "A bowling game score", "A shared location on a map before meeting", "A birthday letter with two photos", "A video call together", "An ankle X-ray", "A video call with heart filters", "A couple taking a mirror selfie", "A couple wearing yellow 3D glasses", "A couple posing by a wall", "Hands held in front of a laptop", "A playful face filter", "A mirror photo on a staircase", "A couple in helmets in a lift", "A playful selfie together", "A video call together", "A second helmet selfie in a lift", "A video call together", "A photo together on a laptop screen", "A portrait in a pink scarf", "A smiling portrait at a table", "A smiling selfie outdoors", "A selfie in front of a mural", "A mirror selfie together", "A video call together", "A couple leaning together in a car", "A couple together during recovery", "Two animated characters making a heart", "A quiet moment resting together", "A couple looking at each other outside", "A close selfie together", "Two drinks held together", "A video call with someone asleep"
     ];
-    const ordered = [32, 24, 10, 11, 28, 33, 12, 23, 31, 3, 34, 17].concat(Array.from({length: 35}, (_, i) => i + 1).filter(n => ![32, 24, 10, 11, 28, 33, 12, 23, 31, 3, 34, 17].includes(n)));
+    const photoTimes = [
+      "2026-02-14T06:45:42", "2025-12-07T19:44:00", "2025-12-06T17:33:50", "2025-12-08T13:59:25", "2025-12-06T09:56:39", "2026-01-29T23:36:12", "2026-04-27T02:15:49", "2026-10-26T18:07:47", "2026-12-14T23:33:33", "2025-12-07T18:40:09", "2026-07-12T18:15:19", "2025-12-09T13:38:20", "2025-12-07T21:19:46", "2026-08-20T13:56:12", "2025-12-08T14:18:14", "2026-02-15T08:31:50", "2026-02-14T06:39:42", "2025-09-10T00:17:44", "2026-02-15T08:31:51", "2026-06-18T21:52:26", "2026-02-13T16:42:27", "2026-10-29T12:00:00", "2026-02-14T07:14:25", "2025-12-06T17:29:44", "2026-07-12T14:01:05", "2026-07-11T10:41:29", "2026-12-09T23:21:15", "2026-02-15T14:52:42", "2026-10-02T20:26:27", "2026-10-27T00:58:12", "2026-07-13T12:00:00", "2025-12-09T15:53:36", "2026-02-14T06:39:13", "2026-07-10T21:17:15", "2026-09-20T12:00:00"
+    ];
     const pathFor = n => "assets/photo-" + String(n).padStart(2, "0") + (n === 6 ? ".png" : ".webp");
-    const grid = document.getElementById("memory-grid");
-    const showAll = document.getElementById("show-all");
+    const photos = captions.map((caption, i) => ({kind: "photo", number: i + 1, when: photoTimes[i], caption, alt: alts[i], src: pathFor(i + 1)})).filter(item => item.number !== 19);
+    const videos = [
+      {kind: "video", when: "2025-08-12T01:48:17", caption: "a call worth keeping", src: "videos/WhatsApp Video 2026-12-31 at 11.13.39 PM.mp4", poster: "assets/poster-aug2025.jpg"},
+      {kind: "video", when: "2025-12-08T13:43:08", caption: "a little bowling memory", src: "videos/WhatsApp Video 2026-12-31 at 11.13.10 PM (1).mp4", poster: "assets/poster-dec2025.jpg"},
+      {kind: "video", when: "2026-07-11T15:08:32", caption: "arcade basketball", src: "videos/WhatsApp Video 2026-12-31 at 11.13.38 PM.mp4", poster: "assets/poster-jul2026-a.jpg"},
+      {kind: "video", when: "2026-07-11T15:13:59", caption: "the hammer game", src: "videos/WhatsApp Video 2026-12-31 at 11.13.10 PM.mp4", poster: "assets/poster-jul2026-b.jpg"},
+      {kind: "video", when: "2026-07-14T12:00:00", caption: "another bowling day", src: "assets/memory-02.mp4", poster: "assets/video-poster-02.jpg"}
+    ];
+    const moments = photos.concat(videos).sort((a, b) => a.when.localeCompare(b.when));
+    const ordered = moments.filter(item => item.kind === "photo");
+    const chapterData = [
+      {before: "2025-12-01", period: "August – September 2025", title: "Where it began", intro: "A little screen, a familiar face, and so much still to come."},
+      {before: "2026-01-01", period: "December 2025", title: "The wait to meet", intro: "That map while we were about to meet, and the little moments that followed."},
+      {before: "2026-06-01", period: "January – April 2026", title: "A little more of us", intro: "A birthday letter, a sunrise, and all the days in between."},
+      {before: "2026-10-01", period: "June – September 2026", title: "Our everyday adventures", intro: "Calls, games, silly faces, and the kind of days I want to keep."},
+      {before: "9999", period: "October – December 2026", title: "Through it all", intro: "The hard days, the quiet ones, and being there for each other."}
+    ];
+    const chapterFor = when => chapterData.findIndex(chapter => when < chapter.before);
+    const formatDate = when => {
+      const [year, month, day] = when.slice(0, 10).split("-");
+      return Number(day) + " " + ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(month) - 1] + " " + year;
+    };
     const dialog = document.getElementById("photo-dialog");
     const dialogImage = document.getElementById("dialog-image");
     const dialogCaption = document.getElementById("dialog-caption");
     const dialogCounter = document.getElementById("dialog-counter");
     let current = 0;
-    let expanded = false;
     function paintDialog() {
-      const n = ordered[current];
-      dialogImage.src = pathFor(n);
-      dialogImage.alt = alts[n - 1];
-      dialogCaption.textContent = captions[n - 1] + " ♡";
+      const item = ordered[current];
+      dialogImage.src = item.src;
+      dialogImage.alt = item.alt;
+      dialogCaption.textContent = item.caption + " ♡";
       dialogCounter.textContent = "Memory " + (current + 1) + " of " + ordered.length;
     }
-    ordered.forEach((n, index) => {
+    function dateLabel(item) {
+      const time = document.createElement("time");
+      time.className = "moment-date";
+      time.dateTime = item.when.slice(0, 10);
+      time.textContent = formatDate(item.when);
+      return time;
+    }
+    function photoCard(item) {
       const button = document.createElement("button");
       button.className = "memory-card";
       button.type = "button";
-      button.hidden = index >= 12;
-      button.setAttribute("aria-label", "View " + alts[n - 1]);
+      button.dataset.when = item.when;
+      button.setAttribute("aria-label", "View " + item.alt);
       const img = document.createElement("img");
-      img.src = pathFor(n);
+      img.src = item.src;
       img.alt = "";
       img.loading = "lazy";
       img.decoding = "async";
       const caption = document.createElement("span");
       caption.className = "caption";
-      caption.textContent = captions[n - 1];
-      button.append(img, caption);
-      button.addEventListener("click", () => { current = index; paintDialog(); dialog.showModal(); });
-      grid.append(button);
-    });
-    showAll.addEventListener("click", () => {
-      expanded = !expanded;
-      Array.from(grid.children).forEach((card, i) => { card.hidden = !expanded && i >= 12; });
-      showAll.setAttribute("aria-expanded", String(expanded));
-      showAll.textContent = expanded ? "Show fewer memories ♡" : "See all 35 memories ♡";
+      caption.textContent = item.caption;
+      button.append(img, dateLabel(item), caption);
+      button.addEventListener("click", () => { current = ordered.indexOf(item); paintDialog(); dialog.showModal(); });
+      return button;
+    }
+    function videoCard(item) {
+      const card = document.createElement("article");
+      card.className = "video-card";
+      card.dataset.when = item.when;
+      const frame = document.createElement("div");
+      frame.className = "video-shell";
+      const video = document.createElement("video");
+      video.controls = true;
+      video.playsInline = true;
+      video.preload = "none";
+      video.poster = item.poster;
+      video.src = item.src;
+      video.setAttribute("aria-label", "Play " + item.caption);
+      video.addEventListener("play", () => document.querySelectorAll("video").forEach(other => { if (other !== video) other.pause(); }));
+      frame.append(video);
+      const caption = document.createElement("div");
+      caption.className = "moment-video-caption";
+      caption.textContent = item.caption;
+      const hint = document.createElement("span");
+      hint.className = "moment-video-hint";
+      hint.textContent = "tap to play ♡";
+      card.append(frame, dateLabel(item), caption, hint);
+      return card;
+    }
+    chapterData.forEach((chapter, index) => {
+      const section = document.createElement("section");
+      section.className = "chapter";
+      const header = document.createElement("div");
+      header.className = "chapter-header";
+      const period = document.createElement("span");
+      period.className = "chapter-period";
+      period.textContent = chapter.period;
+      const heading = document.createElement("h3");
+      heading.textContent = chapter.title;
+      const intro = document.createElement("p");
+      intro.textContent = chapter.intro;
+      header.append(period, heading, intro);
+      const grid = document.createElement("div");
+      grid.className = "chapter-grid";
+      moments.filter(item => chapterFor(item.when) === index).forEach(item => grid.append(item.kind === "photo" ? photoCard(item) : videoCard(item)));
+      section.append(header, grid);
+      document.getElementById("story-chapters").append(section);
     });
     document.getElementById("dialog-close").addEventListener("click", () => dialog.close());
     document.getElementById("photo-prev").addEventListener("click", () => { current = (current - 1 + ordered.length) % ordered.length; paintDialog(); });
@@ -322,19 +372,12 @@
       if (event.key === "ArrowLeft") { current = (current - 1 + ordered.length) % ordered.length; paintDialog(); }
       if (event.key === "ArrowRight") { current = (current + 1) % ordered.length; paintDialog(); }
     });
-    const openLetter = document.getElementById("open-letter");
-    const letter = document.getElementById("letter-sheet");
-    function openTheLetter() {
-      document.getElementById("letter").hidden = false;
-      letter.hidden = false;
-      openLetter.setAttribute("aria-expanded", "true");
-      letter.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center"});
-    }
-    openLetter.addEventListener("click", openTheLetter);
-    document.querySelector('a[href="#letter"]').addEventListener("click", event => { event.preventDefault(); openTheLetter(); });
-    document.querySelectorAll("video").forEach(video => video.addEventListener("play", () => {
-      document.querySelectorAll("video").forEach(other => { if (other !== video) other.pause(); });
-    }));
+    const letterDialog = document.getElementById("letter-dialog");
+    const openTheLetter = () => { if (!letterDialog.open) letterDialog.showModal(); };
+    document.getElementById("open-letter").addEventListener("click", openTheLetter);
+    document.getElementById("nav-open-letter").addEventListener("click", openTheLetter);
+    document.getElementById("letter-close").addEventListener("click", () => letterDialog.close());
+    letterDialog.addEventListener("click", event => { if (event.target === letterDialog) letterDialog.close(); });
   </script>
 </body>
 </html>
