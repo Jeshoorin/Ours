@@ -192,9 +192,9 @@
           <div class="tap-label">Tap the envelope to open <span aria-hidden="true">♡</span></div>
         </div>
         <div class="hero-art" aria-label="Photos from our time together">
-          <div class="polaroid polaroid-top"><img src="assets/photo-11.webp" alt="A playful photo together in yellow glasses"><span class="polaroid-note">the fun bits</span></div>
-          <div class="polaroid polaroid-main"><span class="tape" aria-hidden="true"></span><img src="assets/photo-32.webp" alt="A favourite moment together outdoors"><span class="polaroid-note">you &amp; me, always</span></div>
-          <div class="polaroid polaroid-small"><img src="assets/photo-28.webp" alt="A close moment together in the car"><span class="polaroid-note">my favourite person</span></div>
+          <div class="polaroid polaroid-top"><img src="assets/photo-05.webp" alt="A playful photo together in yellow glasses"><span class="polaroid-note">the fun bits</span></div>
+          <div class="polaroid polaroid-main"><span class="tape" aria-hidden="true"></span><img src="assets/photo-03.webp" alt="A favourite moment together outdoors"><span class="polaroid-note">you &amp; me, always</span></div>
+          <div class="polaroid polaroid-small"><img src="assets/photo-13.webp" alt="A close moment together in the car"><span class="polaroid-note">my favourite person</span></div>
           <span class="art-heart" aria-hidden="true">♥</span>
         </div>
       </div>
@@ -221,9 +221,9 @@
           <p>Some days are big, some are wonderfully ordinary. I love that they're ours.</p>
         </div>
         <div class="highlight-strip" aria-label="A few favourite memories">
-          <figure class="highlight"><img src="assets/photo-24.webp" alt="The two of you smiling together" loading="lazy"><figcaption>the happiest us ♡</figcaption></figure>
-          <figure class="highlight"><img src="assets/photo-10.webp" alt="A mirror photo together" loading="lazy"><figcaption>you and me</figcaption></figure>
-          <figure class="highlight"><img src="assets/photo-33.webp" alt="A close selfie together" loading="lazy"><figcaption>my favourite view</figcaption></figure>
+          <figure class="highlight"><img src="assets/photo-12.webp" alt="The two of you smiling together" loading="lazy"><figcaption>the happiest us ♡</figcaption></figure>
+          <figure class="highlight"><img src="assets/photo-02.webp" alt="A mirror photo together" loading="lazy"><figcaption>you and me</figcaption></figure>
+          <figure class="highlight"><img src="assets/photo-14.webp" alt="A close selfie together" loading="lazy"><figcaption>my favourite view</figcaption></figure>
         </div>
         <div class="gallery-heading"><h3>Our little collection</h3><p>Tap any photo to see it</p></div>
         <div class="memory-grid" id="memory-grid" aria-label="Photo scrapbook"></div>
@@ -272,8 +272,14 @@
     const alts = [
       "A red sun over the sea", "An illuminated monument at night", "Two cups of a green drink", "A bowling game score", "A shared location on a map", "A birthday letter with two photos", "A video call together", "An ankle X-ray", "A video call with heart filters", "A couple taking a mirror selfie", "A couple wearing yellow 3D glasses", "A couple posing by a wall", "Hands held in front of a laptop", "A playful face filter", "A mirror photo on a staircase", "A couple in helmets in a lift", "A playful selfie together", "A video call together", "A second helmet selfie in a lift", "A video call together", "A photo together on a laptop screen", "A portrait in a pink scarf", "A smiling portrait at a table", "A smiling selfie outdoors", "A selfie in front of a mural", "A mirror selfie together", "A video call together", "A couple leaning together in a car", "A couple together during recovery", "Two animated characters making a heart", "A quiet moment resting together", "A couple looking at each other outside", "A close selfie together", "Two drinks held together", "A video call with someone asleep"
     ];
-    const ordered = [32, 24, 10, 11, 28, 33, 12, 23, 31, 3, 34, 17].concat(Array.from({length: 35}, (_, i) => i + 1).filter(n => ![32, 24, 10, 11, 28, 33, 12, 23, 31, 3, 34, 17].includes(n)));
-    const pathFor = n => "assets/photo-" + String(n).padStart(2, "0") + (n === 6 ? ".png" : ".webp");
+    const featuredOrder = [5, 10, 32, 26, 11, 17, 16, 12, 9, 14, 22, 24];
+    const scrapbookHighlights = [32, 24, 10, 11, 28, 33, 12, 23, 31, 3, 34, 17];
+    const ordered = featuredOrder.concat(
+      scrapbookHighlights.filter(n => !featuredOrder.includes(n)),
+      Array.from({length: 35}, (_, i) => i + 1).filter(n => !featuredOrder.concat(scrapbookHighlights).includes(n))
+    );
+    const assetNumberFor = new Map(ordered.map((n, index) => [n, index + 1]));
+    const pathFor = n => "assets/photo-" + String(assetNumberFor.get(n)).padStart(2, "0") + (n === 6 ? ".png" : ".webp");
     const grid = document.getElementById("memory-grid");
     const showAll = document.getElementById("show-all");
     const dialog = document.getElementById("photo-dialog");
